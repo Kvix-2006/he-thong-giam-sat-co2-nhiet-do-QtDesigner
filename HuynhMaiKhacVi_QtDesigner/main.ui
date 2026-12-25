@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1280</width><height>780</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Giám sát nhiệt độ - CO2 và điều khiển quạt</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="layoutMain">
+    <property name="spacing"><number>10</number></property>
+
+    <!-- ===================== PANEL TRÁI ===================== -->
+    <item>
+     <widget class="QWidget" name="leftPanel">
+      <property name="minimumSize"><size><width>300</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+      <layout class="QVBoxLayout" name="layoutLeft">
+
+       <!-- Ô ảnh (avatar) -->
+       <item>
+<layout class="QHBoxLayout" name="layoutImages">
+       <item>
+        <widget class="QLabel" name="lblAvatar">
+         <property name="minimumSize"><size><width>0</width><height>120</height></size></property>
+         <property name="maximumSize"><size><width>16777215</width><height>120</height></size></property>
+         <property name="styleSheet"><string notr="true">border: 2px dashed gray; border-radius: 8px;</string></property>
+         <property name="text"><string></string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblLogo">
+         <property name="minimumSize"><size><width>0</width><height>120</height></size></property>
+         <property name="maximumSize"><size><width>16777215</width><height>120</height></size></property>
+         <property name="styleSheet"><string notr="true">border: 2px dashed gray; border-radius: 8px;</string></property>
+         <property name="text"><string></string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+        </widget>
+       </item>
+</layout>
+       </item>
+
+       <!-- Kết nối -->
+       <item>
+        <widget class="QGroupBox" name="groupConnection">
+         <property name="title"><string>Kết nối</string></property>
+         <layout class="QFormLayout" name="formConnection">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelPort"><property name="text"><string>Cổng COM:</string></property></widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="comboPort"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelBaud"><property name="text"><string>Baudrate:</string></property></widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="comboBaud">
+            <item><property name="text"><string>9600</string></property></item>
+            <item><property name="text"><string>57600</string></property></item>
+            <item><property name="text"><string>115200</string></property></item>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="2">
+           <widget class="QCheckBox" name="checkSimulation">
+            <property name="text"><string>Chế độ mô phỏng (không cần phần cứng)</string></property>
+            <property name="checked"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QPushButton" name="btnRefreshPort"><property name="text"><string>Làm mới</string></property></widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QPushButton" name="btnConnect"><property name="text"><string>Kết nối</string></property></widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Quạt -->
+       <item>
+        <widget class="QGroupBox" name="groupFan">
+         <property name="title"><string>Điều khiển quạt</string></property>
+         <layout class="QVBoxLayout" name="layoutFan">
+          <item>
+           <layout class="QHBoxLayout" name="layoutMode">
+            <item>
+             <widget class="QRadioButton" name="radioManual">
+              <property name="text"><string>Thủ công</string></property>
+              <property name="checked"><bool>true</bool></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QRadioButton" name="radioAuto"><property name="text"><string>Tự động</string></property></widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QSlider" name="sliderFan">
+            <property name="minimum"><number>0</number></property>
+            <property name="maximum"><number>100</number></property>
+            <property name="value"><number>0</number></property>
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="tickPosition"><enum>QSlider::TicksBelow</enum></property>
+            <property name="tickInterval"><number>10</number></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblFanValue">
+            <property name="text"><string>Tốc độ quạt: 0 %</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet"><string notr="true">font-size: 16pt; font-weight: bold;</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Ngưỡng -->
+       <item>
+        <widget class="QGroupBox" name="groupThreshold">
+         <property name="title"><string>Ngưỡng cảnh báo</string></property>
+         <layout class="QFormLayout" name="formThreshold">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelTempMax"><property name="text"><string>Nhiệt độ tối đa (°C):</string></property></widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QDoubleSpinBox" name="spinTempMax">
+            <property name="minimum"><double>0</double></property>
+            <property name="maximum"><double>100</double></property>
+            <property name="singleStep"><double>0.5</double></property>
+            <property name="value"><double>32</double></property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelCo2Max"><property name="text"><string>CO2 tối đa (ppm):</string></property></widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="spinCo2Max">
+            <property name="minimum"><number>400</number></property>
+            <property name="maximum"><number>5000</number></property>
+            <property name="singleStep"><number>50</number></property>
+            <property name="value"><number>1200</number></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Dự đoán -->
+       <item>
+        <widget class="QGroupBox" name="groupPredict">
+         <property name="title"><string>Dự đoán</string></property>
+         <layout class="QFormLayout" name="formPredict">
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelHorizon"><property name="text"><string>Dự đoán trước:</string></property></widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="comboHorizon">
+            <item><property name="text"><string>1 phút</string></property></item>
+            <item><property name="text"><string>3 phút</string></property></item>
+            <item><property name="text"><string>5 phút</string></property></item>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QCheckBox" name="checkShowPrediction">
+            <property name="text"><string>Hiển thị đường dự đoán</string></property>
+            <property name="checked"><bool>true</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Dữ liệu -->
+       <item>
+        <widget class="QGroupBox" name="groupData">
+         <property name="title"><string>Dữ liệu</string></property>
+         <layout class="QGridLayout" name="gridData">
+          <item row="0" column="0"><widget class="QPushButton" name="btnStart"><property name="text"><string>Bắt đầu</string></property></widget></item>
+          <item row="0" column="1"><widget class="QPushButton" name="btnStop"><property name="text"><string>Dừng</string></property></widget></item>
+          <item row="1" column="0"><widget class="QPushButton" name="btnClear"><property name="text"><string>Xóa biểu đồ</string></property></widget></item>
+          <item row="1" column="1"><widget class="QPushButton" name="btnExport"><property name="text"><string>Xuất CSV</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="spacerLeft">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- ===================== PANEL PHẢI ===================== -->
+    <item>
+     <widget class="QWidget" name="rightPanel">
+      <layout class="QVBoxLayout" name="layoutRight">
+
+       <!-- Hàng 3 ô giá trị hiện tại -->
+       <item>
+        <layout class="QHBoxLayout" name="layoutCards">
+         <item>
+          <widget class="QGroupBox" name="cardTemp">
+           <property name="title"><string>Nhiệt độ hiện tại</string></property>
+           <layout class="QVBoxLayout" name="layoutCardTemp">
+            <item>
+             <widget class="QLabel" name="lblTempValue">
+              <property name="text"><string>-- °C</string></property>
+              <property name="alignment"><set>Qt::AlignCenter</set></property>
+              <property name="styleSheet"><string notr="true">font-size: 24pt; font-weight: bold;</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="cardCo2">
+           <property name="title"><string>Nồng độ CO2 hiện tại</string></property>
+           <layout class="QVBoxLayout" name="layoutCardCo2">
+            <item>
+             <widget class="QLabel" name="lblCo2Value">
+              <property name="text"><string>-- ppm</string></property>
+              <property name="alignment"><set>Qt::AlignCenter</set></property>
+              <property name="styleSheet"><string notr="true">font-size: 24pt; font-weight: bold;</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="cardQuality">
+           <property name="title"><string>Mức CO2 / chất lượng không khí</string></property>
+           <layout class="QVBoxLayout" name="layoutCardQuality">
+            <item>
+             <widget class="QLabel" name="lblQuality">
+              <property name="text"><string>--</string></property>
+              <property name="alignment"><set>Qt::AlignCenter</set></property>
+              <property name="styleSheet"><string notr="true">font-size: 20pt; font-weight: bold;</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblAdvice">
+              <property name="text"><string></string></property>
+              <property name="alignment"><set>Qt::AlignCenter</set></property>
+              <property name="wordWrap"><bool>true</bool></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <!-- 3 biểu đồ (promote sang pyqtgraph.PlotWidget) -->
+       <item>
+        <widget class="PlotWidget" name="plotTemp">
+         <property name="minimumSize"><size><width>0</width><height>140</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="PlotWidget" name="plotCo2">
+         <property name="minimumSize"><size><width>0</width><height>140</height></size></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="PlotWidget" name="plotPredict">
+         <property name="minimumSize"><size><width>0</width><height>140</height></size></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>PlotWidget</class>
+   <extends>QWidget</extends>
+   <header>pyqtgraph</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
